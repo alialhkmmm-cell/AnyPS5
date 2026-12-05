@@ -47,6 +47,10 @@ class HeadingAnchorTests(unittest.TestCase):
         text = "Setup\n-----\n\nTitle\n=====\n"
         self.assertEqual(feature("heading_anchors")(text), {"setup", "title"})
 
+    def test_setext_headings_with_crlf_line_endings_become_fragments(self):
+        text = "Setup\r\n-----\r\n\r\nTitle\r\n=====\r\n"
+        self.assertEqual(feature("heading_anchors")(text), {"setup", "title"})
+
     def test_a_thematic_break_is_not_a_setext_heading(self):
         self.assertEqual(feature("heading_anchors")("## Foo\n---\n"), {"foo"})
         self.assertEqual(feature("heading_anchors")("Text\n\n---\n"), set())
